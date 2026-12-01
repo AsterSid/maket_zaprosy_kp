@@ -841,10 +841,12 @@ body {
 
 .pos-qty-grid {
   display: grid;
-  grid-template-columns: 78px 1fr;
-  row-gap: 4px;
-  font-size: 12.5px;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  font-size: 13px;
 }
+
 
 .pos-qty-label {
   color: var(--text-muted);
@@ -1538,5 +1540,25 @@ body {
 
 .action-status-icon.status-omnt-arrow {
   background-color: #f39c12;
+  color: #ffffff;
+}
+
+
+
+/* =========================================
+   КАРТОЧКА В СТАТУСЕ "ВЫПОЛНЕНО" (ОМНТ)
+========================================= */
+
+.rfq-card.card-status-done {
+  background-color: #e8f7ee;
+  border: none;
+}
+
+.rfq-card.card-status-done:hover {
+  background-color: #dcf2e5;
+}
+
+.action-status-icon.status-done-check {
+  background-color: #2ecc71;
   color: #ffffff;
 }

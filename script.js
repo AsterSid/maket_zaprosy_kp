@@ -454,6 +454,118 @@ const requestPositionsData = {
   ]
 };
 
+
+// Заменяемое оборудование для заявки 343 (вкладка "Заменяемое оборудование")
+const adminReplacedData = {
+  "343": [
+    {
+      mark: "СТП-10/27,5/0,23-2УХЛ1",
+      description: "Подстанция столбовая трансформаторная, без ВЧЗ, с разъединителем однополюсным с одним заземляющим ножом РДЗ1-35/1000УХЛ1, ручным приводом ПР-09УХЛ1, установка на двух стойках С1,85, с трансформатором ОСГЗ-10/27,5/0,23УХЛ1, без РУНН., покрытие - цинк.",
+      manufacturer: "—",
+      qty: 1,
+      unit: "шт",
+      specCode: "-",
+      saved: false
+    },
+    {
+      mark: "РГП.1б-35/1000-20УХЛ1",
+      description: "Разъединитель однополюсный с приводами ручными ПРГ-00-5УХЛ1, ПРГ-01-5УХЛ1, без М/К",
+      manufacturer: "—",
+      qty: 1,
+      unit: "шт",
+      specCode: "-",
+      saved: false
+    },
+    {
+      mark: "OptiDin BM63-1В50-УХЛ3 (260496)",
+      description: "Выключатель автоматический модульный",
+      manufacturer: "—",
+      qty: 1,
+      unit: "шт",
+      specCode: "-",
+      saved: false
+    },
+    {
+      mark: "OptiDin BM63-3С40-УХЛ3 (260798)",
+      description: "Выключатель автоматический модульный",
+      manufacturer: "—",
+      qty: 1,
+      unit: "шт",
+      specCode: "-",
+      saved: false
+    }
+  ]
+};
+
+
+// Поставщики для заявки 343 (вкладка "Поставщики")
+const adminSuppliersData = {
+  "343": [
+    {
+      name: "АМС Партнер",
+      inn: "6164074370",
+      kpp: "616401001",
+      address: "344002, г.Ростов на Дону\nул. Социалистическая, 67",
+      contacts: "Перетертова Анна\nams.buch2@mail.ru"
+    },
+    {
+      name: "АТОМ ГК",
+      inn: "2721192398",
+      kpp: "784201001",
+      address: "г. Санкт-Петербург,\nНевский проспект, 147",
+      contacts: "Джумутия Анна spb@gkatom.com,"
+    },
+    {
+      name: "БЛИСС-Инжиниринг",
+      inn: "6312184354",
+      kpp: "631201001",
+      address: "443031, г. Самара, ул.\nДемократическая д. 53А,\nофис 302",
+      contacts: "Игорь Клюев\niklyuev@bliss-gr.info"
+    },
+    {
+      name: "ВЭМЗ",
+      inn: "5005000035",
+      kpp: "500501001",
+      address: "140200, Московская обл.,\nг. Воскресенск,\nул. Победы, д. 2",
+      contacts: "Круглова Лариса Анатольевна\nlaremz@mail.ru"
+    },
+    {
+      name: "Джей Джи",
+      inn: "7708284017",
+      kpp: "771401001",
+      address: "125319, г. Москва,\nБольшой Коптевский пр-д,\nд.10, к.2",
+      contacts: "otdel-prodazh@jg-group.ru"
+    },
+    {
+      name: "ЖДК СПб",
+      inn: "7838070168",
+      kpp: "910201001",
+      address: "295047, Республика Крым,\nг. Симферополь,\nул. Глухова, д. 34, лит. А,\nэтаж 3, офис 8",
+      contacts: "Усов Алексей Александрович\nmail@zhdk.spb.ru"
+    },
+    {
+      name: "СЭЩ",
+      inn: "6313009980",
+      kpp: "631050001",
+      address: "443048, Россия, г. Самара,\nпос. Красная Глинка,\nкорпус заводоуправления\nОАО \"Электрощит\"",
+      contacts: "Костьянов Сергей\nSergey.Kostyanov@electroshield.ru\nШилдаев Александр\nAlex.Shildaev@electroshield.ru"
+    },
+    {
+      name: "ЭЛЕКТРОЦЕНТР",
+      inn: "5018194187",
+      kpp: "501801001",
+      address: "105264, г. Москва, ул.\nВерхняя Первомайская,\nд. 49, корп.1, этаж 4,\nпомещение 1, комната 15а",
+      contacts: "Куликов Алексей\naleksei-zeto@yandex.ru"
+    }
+  ]
+};
+
+
+
+
+
+
+
 let currentDetailId = null;
 let detailSearchQuery = "";
 
@@ -485,7 +597,20 @@ function openDetails(id) {
     <span class="breadcrumb-current">Запрос № ${id}</span>
   `;
 
-  renderPositions();
+  const req = requests.find(function(r) { return r.id === id; });
+  const tabsEl = document.getElementById("adminDetailTabs");
+  currentAdminDetailTab = "requested";
+
+  if (tabsEl) {
+    if (req && req.status === "omnt") {
+      tabsEl.style.display = "flex";
+      updateAdminDetailTabUI();
+    } else {
+      tabsEl.style.display = "none";
+    }
+  }
+
+  renderPositions(); // <-- вот перед этой строчкой
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -510,53 +635,105 @@ function showListView(event) {
   renderCards();
 }
 
+// Пересчёт счётчиков на вкладках детализации у Администратора
+function updateAdminDetailCounters() {
+  const reqEl = document.getElementById("adminReqCount");
+  const repEl = document.getElementById("adminRepCount");
+  const supEl = document.getElementById("adminSupCount");
+
+  if (reqEl) reqEl.textContent = (requestPositionsData[currentDetailId] || []).length;
+  if (repEl) repEl.textContent = (adminReplacedData[currentDetailId] || []).length;
+  if (supEl) supEl.textContent = (adminSuppliersData[currentDetailId] || []).length;
+}
+
 // Отрисовка списка позиций внутри заявки
 function renderPositions() {
   const positionsListEl = document.getElementById("positionsList");
-  const positions = requestPositionsData[currentDetailId] || [];
+  if (!positionsListEl) return;
 
+  updateAdminDetailCounters();
   const query = detailSearchQuery.toLowerCase();
-  const filtered = positions.filter(pos =>
-    pos.mark.toLowerCase().includes(query) ||
-    pos.description.toLowerCase().includes(query) ||
-    pos.manufacturer.toLowerCase().includes(query)
-  );
 
-  if (filtered.length === 0) {
-    positionsListEl.innerHTML = `<div style="padding: 32px; text-align: center; color: #888;">Позиции не найдены</div>`;
+  // 1. Если открыта вкладка "Поставщики"
+  if (currentAdminDetailTab === "suppliers") {
+    const suppliers = adminSuppliersData[currentDetailId] || [];
+    const filteredSup = suppliers.filter(function(sup) {
+      return (
+        (sup.name || "").toLowerCase().includes(query) ||
+        (sup.inn || "").toLowerCase().includes(query) ||
+        (sup.address || "").toLowerCase().includes(query) ||
+        (sup.contacts || "").toLowerCase().includes(query)
+      );
+    });
+
+    if (filteredSup.length === 0) {
+      positionsListEl.innerHTML = '<div style="padding: 32px; text-align: center; color: #888;">Поставщики не найдены</div>';
+      return;
+    }
+
+    positionsListEl.innerHTML = filteredSup.map(function(sup) {
+      return (
+        '<div class="position-row supplier-row">' +
+          '<div><span class="supplier-cell-label">Организация</span><div class="supplier-cell-title">' + sup.name + '</div></div>' +
+          '<div><span class="supplier-cell-label">ИНН</span><div class="supplier-cell-text">' + sup.inn + '</div></div>' +
+          '<div><span class="supplier-cell-label">КПП</span><div class="supplier-cell-text">' + sup.kpp + '</div></div>' +
+          '<div><span class="supplier-cell-label">Адрес</span><div class="supplier-cell-text">' + sup.address + '</div></div>' +
+          '<div><span class="supplier-cell-label">Контактные данные</span><div class="supplier-cell-text">' + sup.contacts + '</div></div>' +
+          '<div></div>' +
+        '</div>'
+      );
+    }).join("");
     return;
   }
 
-  positionsListEl.innerHTML = filtered.map((pos, idx) => `
-    <div class="position-row">
-      <div class="pos-main">
-        <div class="pos-mark-row">
-          <span class="pos-mark-label">Обозначение</span>
-          <span class="pos-mark-value">${pos.mark}</span>
-        </div>
-        <div class="pos-description">${pos.description}</div>
-      </div>
+  // 2. Если открыта вкладка "Заменяемое" или "Запрашиваемое" оборудование
+  const positions = currentAdminDetailTab === "replaced"
+    ? (adminReplacedData[currentDetailId] || [])
+    : (requestPositionsData[currentDetailId] || []);
 
-      <div class="pos-manufacturer">
-        <span class="pos-man-label">Изготовитель</span>
-        <span class="pos-man-value">${pos.manufacturer}</span>
-      </div>
+  const filtered = positions.filter(function(pos) {
+    return (
+      pos.mark.toLowerCase().includes(query) ||
+      pos.description.toLowerCase().includes(query) ||
+      (pos.manufacturer || "").toLowerCase().includes(query)
+    );
+  });
 
-      <div class="pos-qty-grid">
-        <span class="pos-qty-label">Ед.изм.</span>
-        <span class="pos-qty-value">${pos.unit}</span>
-      </div>
+  if (filtered.length === 0) {
+    positionsListEl.innerHTML = '<div style="padding: 32px; text-align: center; color: #888;">Позиции не найдены</div>';
+    return;
+  }
 
-      <div class="pos-code">${pos.specCode}</div>
-
-      <button class="pos-bookmark-btn ${pos.saved ? 'saved' : ''}" onclick="togglePositionBookmark(${idx})" title="В закладки">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-        </svg>
-      </button>
-    </div>
-  `).join("");
+  positionsListEl.innerHTML = filtered.map(function(pos, idx) {
+    const bookmarkClass = pos.saved ? "bookmark-btn active" : "bookmark-btn";
+    return (
+      '<div class="position-row">' +
+        '<div class="pos-main">' +
+          '<div class="pos-mark-row">' +
+            '<span class="pos-mark-label">Марка</span>' +
+            '<span class="pos-mark-value">' + pos.mark + '</span>' +
+          '</div>' +
+          '<div class="pos-description">' + pos.description + '</div>' +
+        '</div>' +
+        '<div class="pos-manufacturer">' +
+          '<span class="pos-man-label">Изготовитель</span>' +
+          '<span class="pos-man-value">' + pos.manufacturer + '</span>' +
+        '</div>' +
+        '<div class="pos-qty-grid">' +
+          '<span class="pos-qty-label">Ед.изм.</span>' +
+          '<span class="pos-qty-value">' + pos.unit + '</span>' +
+        '</div>' +
+        '<div class="pos-code">' + pos.specCode + '</div>' +
+        '<button class="' + bookmarkClass + '" onclick="togglePositionBookmark(' + idx + ')" title="В закладки">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (pos.saved ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>' +
+          '</svg>' +
+        '</button>' +
+      '</div>'
+    );
+  }).join("");
 }
+
 
 // Добавление/снятие закладки у позиции
 function togglePositionBookmark(index) {
@@ -589,3 +766,20 @@ document.querySelectorAll(".view-btn").forEach(btn => {
     }
   });
 });
+
+
+function switchAdminDetailTab(tabName) {
+  currentAdminDetailTab = tabName;
+  detailSearchQuery = "";
+  const detailSearchEl = document.getElementById("detailSearchInput");
+  if (detailSearchEl) detailSearchEl.value = "";
+
+  updateAdminDetailTabUI();
+  renderPositions();
+}
+
+function updateAdminDetailTabUI() {
+  document.querySelectorAll("[data-admin-tab]").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.adminTab === currentAdminDetailTab);
+  });
+}

@@ -10,7 +10,7 @@ const initialRequests = [
     positions: 2,
     date: "18/11/2026 - 15:03:21",
     timestamp: 1795010601,
-    status: "omnt",
+    status: "new",
     tab: "received",
     equipmentFile: "111.xlsx",
     mailingFile: "333.xlsx"
@@ -25,9 +25,23 @@ const initialRequests = [
     positions: 2,
     date: "18/11/2026 - 15:03:21",
     timestamp: 1795010601,
-    status: "omnt",
+    status: "new",
     tab: "received"
+  },
+  {
+    id: "343",
+    title: "Реконструкция устройств связи на станции Юша, 20 путь 2 этап – организация поездной радиосвязи, станционной радиосвязи на участке Юша – Татлы – Пихта –Пихта-Товарная",
+    section: "Энергетика",
+    initiator: "ГТСС",
+    projectNumber: "02.0656(1)",
+    objectCode: "001.2026.10000018",
+    positions: 5,
+    date: "17/11/2026 - 12:15:10",
+    timestamp: 1794914110,
+    status: "omnt",
+    tab: "sent"
   }
+
 ];
 
 // Позиции оборудования для экрана детализации (ОМНТ)
@@ -77,24 +91,140 @@ const requestPositionsData = {
       specCode: "02.0600-ЭС1.ОЛ2",
       pdfFile: "02.0600-ES1.OL2.pdf"
     }
+  ],
+  "343": [
+    {
+      mark: "СТП-10/27,5/0,23 УХЛ1",
+      description: "Подстанция столбовая трансформаторная",
+      manufacturer: "Энерго-Импульс+, Хабаровск",
+      unit: "шт.",
+      specCode: "-"
+    },
+    {
+      mark: "РГ-1б-35II/1000-20 УХЛ1",
+      description: "Разъединитель серии РГ, на ном.напряжение 35 кВ, ном.ток 1000А, однополюсный, с м/к, с полимерной изоляцией",
+      manufacturer: "ЗЭТО, Великие Луки",
+      unit: "шт.",
+      specCode: "-"
+    },
+    {
+      mark: "ПРГ-00-5 УХЛ1",
+      description: "Электропривод стрелочный с внутренним замыканием и бесконтактным автопереключателем",
+      manufacturer: "ЗЭТО, Великие Луки",
+      unit: "шт.",
+      specCode: "-"
+    },
+    {
+      mark: "OptiDin BM63-1В50 УХЛ3",
+      description: "Модульный автоматический 1 полюсный выключатель",
+      manufacturer: "КЭАЗ , г. Курск",
+      unit: "шт.",
+      specCode: "-"
+    },
+    {
+      mark: "OptiDin BM63-3С40-УХЛ3",
+      description: "Модульный автоматический 3 полюсный выключатель",
+      manufacturer: "КЭАЗ , г. Курск",
+      unit: "шт.",
+      specCode: "-"
+    }
   ]
+
 };
 
 // Предлагаемое оборудование (изначально пустое, заполняется из Excel)
 const requestOfferedData = {
-  "341": [],
-  "340": []
+  "343": [
+    {
+      mark: "СТП-10/27,5/0,23-2УХЛ1",
+      description: "Подстанция столбовая трансформаторная, без ВЧЗ, с разъединителем однополюсным с одним заземляющим ножом РДЗ1-35/1000УХЛ1, ручным приводом ПР-09УХЛ1, установка на двух стойках С1,85, с трансформатором ОСГЗ-10/27,5/0,23УХЛ1, без РУНН., покрытие - цинк.",
+      unit: "шт",
+      specCode: "-"
+    },
+    {
+      mark: "РГП.1б-35/1000-20УХЛ1",
+      description: "Разъединитель однополюсный с приводами ручными ПРГ-00-5УХЛ1, ПРГ-01-5УХЛ1, без М/К",
+      unit: "шт",
+      specCode: "-"
+    },
+    {
+      mark: "OptiDin BM63-1В50-УХЛ3 (260496)",
+      description: "Выключатель автоматический модульный",
+      unit: "шт",
+      specCode: "-"
+    },
+    {
+      mark: "OptiDin BM63-3С40-УХЛ3 (260798)",
+      description: "Выключатель автоматический модульный",
+      unit: "шт",
+      specCode: "-"
+    }
+  ]
+
 };
 
 
 // Поставщики для вкладки "Поставщики" в детализации ОМНТ
 const requestSuppliersData = {
-  "341": [
-
+  "343": [
+    {
+      name: "АМС Партнер",
+      inn: "6164074370",
+      kpp: "616401001",
+      address: "344002, г.Ростов на Дону\nул. Социалистическая, 67",
+      contacts: "Перетертова Анна\nams.buch2@mail.ru"
+    },
+    {
+      name: "АТОМ ГК",
+      inn: "2721192398",
+      kpp: "784201001",
+      address: "г. Санкт-Петербург,\nНевский проспект, 147",
+      contacts: "Джумутия Анна spb@gkatom.com,"
+    },
+    {
+      name: "БЛИСС-Инжиниринг",
+      inn: "6312184354",
+      kpp: "631201001",
+      address: "443031, г. Самара, ул.\nДемократическая д. 53А,\nофис 302",
+      contacts: "Игорь Клюев\niklyuev@bliss-gr.info"
+    },
+    {
+      name: "ВЭМЗ",
+      inn: "5005000035",
+      kpp: "500501001",
+      address: "140200, Московская обл.,\nг. Воскресенск,\nул. Победы, д. 2",
+      contacts: "Круглова Лариса Анатольевна\nlaremz@mail.ru"
+    },
+    {
+      name: "Джей Джи",
+      inn: "7708284017",
+      kpp: "771401001",
+      address: "125319, г. Москва,\nБольшой Коптевский пр-д,\nд.10, к.2",
+      contacts: "otdel-prodazh@jg-group.ru"
+    },
+    {
+      name: "ЖДК СПб",
+      inn: "7838070168",
+      kpp: "910201001",
+      address: "295047, Республика Крым,\nг. Симферополь,\nул. Глухова, д. 34, лит. А,\nэтаж 3, офис 8",
+      contacts: "Усов Алексей Александрович\nmail@zhdk.spb.ru"
+    },
+    {
+      name: "СЭЩ",
+      inn: "6313009980",
+      kpp: "631050001",
+      address: "443048, Россия, г. Самара,\nпос. Красная Глинка,\nкорпус заводоуправления\nОАО \"Электрощит\"",
+      contacts: "Костьянов Сергей\nSergey.Kostyanov@electroshield.ru\nШилдаев Александр\nAlex.Shildaev@electroshield.ru"
+    },
+    {
+      name: "ЭЛЕКТРОЦЕНТР",
+      inn: "5018194187",
+      kpp: "501801001",
+      address: "105264, г. Москва, ул.\nВерхняя Первомайская,\nд. 49, корп.1, этаж 4,\nпомещение 1, комната 15а",
+      contacts: "Куликов Алексей\naleksei-zeto@yandex.ru"
+    }
   ],
-  "340": [
 
-  ]
 };
 
 let currentDetailTab = "requested";
@@ -182,6 +312,80 @@ function renderCards() {
     }    
     const isWork = item.status === "work";
 
+
+    // Жёлтая карточка во вкладке "Отправленные" (№ 343)
+        // Зелёная карточка в стиле "Выполнено" во вкладке "Отправленные" (№ 343)
+    if (item.status === "omnt") {
+      return (
+        '<div class="rfq-card card-status-done" onclick="openDetails(\'' + item.id + '\')">' +
+          '<div class="card-mail-icon">' +
+            '<svg class="chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="13 17 18 12 13 7"></polyline>' +
+              '<polyline points="6 17 11 12 6 7"></polyline>' +
+            '</svg>' +
+            '<svg class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="2" y="4" width="20" height="16" rx="2"></rect>' +
+              '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>' +
+            '</svg>' +
+          '</div>' +
+
+          '<div class="card-info">' +
+            '<div class="card-project-title">' + item.title + '</div>' +
+            '<div class="card-subinfo">' +
+              '<div>Раздел проекта: ' + item.section + '</div>' +
+              '<div>Предприятие инициатор: ' + item.initiator + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card-project-codes">' +
+            '<span class="code-label">Шифр объекта</span>' +
+            '<span class="code-value">' + item.projectNumber + '</span>' +
+            '<span class="code-label">Код в СПиУИ</span>' +
+            '<span class="code-value">' + item.objectCode + '</span>' +
+          '</div>' +
+
+          '<div class="card-badges-row">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+              '<title>История изменений</title>' +
+              '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
+              '<polyline points="14 2 14 8 20 8"></polyline>' +
+              '<circle cx="12" cy="14" r="3"></circle>' +
+              '<polyline points="12 12.5 12 14 13 14.5"></polyline>' +
+            '</svg>' +
+          '</div>' +
+
+          '<div class="card-meta">' +
+            '<span class="meta-label">Позиций</span>' +
+            '<span class="meta-value">' + item.positions + '</span>' +
+            '<span class="meta-label">Номер</span>' +
+            '<span class="meta-value">' + item.id + '</span>' +
+            '<span class="meta-label">Дата</span>' +
+            '<span class="meta-value">' + item.date + '</span>' +
+          '</div>' +
+
+          '<div class="card-actions">' +
+            '<span class="action-status-icon status-done-check" title="Выполнено">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+                '<polyline points="20 6 9 17 4 12"></polyline>' +
+              '</svg>' +
+            '</span>' +
+            '<button class="delete-card-btn" title="Удалить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+
+
+
+
+
+
     // Средняя зона: до клика — активная ладонь, после клика — сетка из 3 иконок
     // Две иконки скачивания: Перечень оборудования и Список рассылки
     // Две иконки предпросмотра документов: Перечень оборудования и Список рассылки
@@ -256,9 +460,10 @@ function renderCards() {
             '<path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>' +
           '</svg>' +
         '</span>';
+    const workCardClass = isWork ? "rfq-card omnt-rfq-card card-status-omnt" : "rfq-card omnt-rfq-card";
 
     return (
-      '<div class="rfq-card omnt-rfq-card" onclick="openDetails(\'' + item.id + '\')">' +
+      '<div class="' + workCardClass + '" onclick="openDetails(\'' + item.id + '\')">' +
         '<div class="card-mail-icon">' +
           '<svg class="chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
             '<polyline points="13 17 18 12 13 7"></polyline>' +
@@ -550,8 +755,6 @@ function renderPositions() {
           '<div class="pos-description">' + pos.description + '</div>' +
         '</div>' +
         '<div class="pos-qty-grid">' +
-          '<span class="pos-qty-label">Количество</span>' +
-          '<span class="pos-qty-value">' + pos.qty + '</span>' +
           '<span class="pos-qty-label">Ед.изм.</span>' +
           '<span class="pos-qty-value">' + pos.unit + '</span>' +
         '</div>' +

@@ -207,6 +207,19 @@
               </button>
             </div>
           </div>
+          
+          <!-- Вкладки детализации (показываются только для статуса "От ОМНТ") -->
+          <div class="tabs detail-tabs" id="adminDetailTabs" style="display: none;">
+            <button type="button" class="tab-btn active" data-admin-tab="requested" onclick="switchAdminDetailTab('requested')">
+              Запрашиваемое оборудование <span class="tab-counter" id="adminReqCount">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-admin-tab="replaced" onclick="switchAdminDetailTab('replaced')">
+              Заменяемое оборудование <span class="tab-counter" id="adminRepCount">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-admin-tab="suppliers" onclick="switchAdminDetailTab('suppliers')">
+              Поставщики <span class="tab-counter" id="adminSupCount">0</span>
+            </button>
+          </div>
 
           <!-- Панель инструментов детализации -->
           <div class="toolbar detail-toolbar">
