@@ -36,7 +36,7 @@ const initialRequests = [
     positions: 5,
     date: "17/11/2026 - 12:15:10",
     timestamp: 1794914110,
-    status: "new",
+    status: "omnt",
     tab: "received"
   },
   {
@@ -106,9 +106,53 @@ function renderCards() {
   cardsListEl.innerHTML = filtered.map(function(item) {
     const sentClass = item.tab === "sent" ? "is-sent" : "";
     const mailTitle = item.tab === "sent" ? "Отправлено" : "Отправить запрос";
+    const isOmnt = item.status === "omnt";
+
+    const cardClass = isOmnt ? "rfq-card card-status-omnt" : "rfq-card";
+
+    // Средняя зона: для "От ОМНТ" убираем конверт, оставляем только документ с часами
+    const middleBadgesHTML = isOmnt
+      ? '<div class="card-badges-row">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+            '<title>История изменений</title>' +
+            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
+            '<polyline points="14 2 14 8 20 8"></polyline>' +
+            '<circle cx="12" cy="14" r="3"></circle>' +
+            '<polyline points="12 12.5 12 14 13 14.5"></polyline>' +
+          '</svg>' +
+        '</div>'
+      : '<div class="card-badges-row">' +
+          '<button type="button" class="send-badge-btn ' + sentClass + '" onclick="sendRequest(event, \'' + item.id + '\')" title="' + mailTitle + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="2" y="4" width="20" height="16" rx="2"></rect>' +
+              '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>' +
+            '</svg>' +
+          '</button>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+            '<title>История изменений</title>' +
+            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
+            '<polyline points="14 2 14 8 20 8"></polyline>' +
+            '<circle cx="12" cy="14" r="3"></circle>' +
+            '<polyline points="12 12.5 12 14 13 14.5"></polyline>' +
+          '</svg>' +
+        '</div>';
+
+    // Правая зона статуса: жёлто-оранжевая стрелка для "От ОМНТ" или тёмная молния для "Новые"
+    const statusIconHTML = isOmnt
+      ? '<span class="action-status-icon status-omnt-arrow" title="От ОМНТ">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+            '<polyline points="12 5 19 12 12 19"></polyline>' +
+          '</svg>' +
+        '</span>'
+      : '<span class="action-status-icon" title="Новый запрос">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor">' +
+            '<path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>' +
+          '</svg>' +
+        '</span>';
 
     return (
-      '<div class="rfq-card" onclick="openDetails(\'' + item.id + '\')">' +
+      '<div class="' + cardClass + '" onclick="openDetails(\'' + item.id + '\')">' +
         '<!-- Двойная стрелка и декоративный конверт -->' +
         '<div class="card-mail-icon ' + sentClass + '">' +
           '<svg class="chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -138,22 +182,7 @@ function renderCards() {
           '<span class="code-value">' + item.objectCode + '</span>' +
         '</div>' +
 
-        '<!-- Кликабельный серый конверт и иконка документа с часами -->' +
-        '<div class="card-badges-row">' +
-          '<button type="button" class="send-badge-btn ' + sentClass + '" onclick="sendRequest(event, \'' + item.id + '\')" title="' + mailTitle + '">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-              '<rect x="2" y="4" width="20" height="16" rx="2"></rect>' +
-              '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>' +
-            '</svg>' +
-          '</button>' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-            '<title>История изменений</title>' +
-            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
-            '<polyline points="14 2 14 8 20 8"></polyline>' +
-            '<circle cx="12" cy="14" r="3"></circle>' +
-            '<polyline points="12 12.5 12 14 13 14.5"></polyline>' +
-          '</svg>' +
-        '</div>' +
+        middleBadgesHTML +
 
         '<!-- Позиции, номер, дата -->' +
         '<div class="card-meta">' +
@@ -165,13 +194,9 @@ function renderCards() {
           '<span class="meta-value">' + item.date + '</span>' +
         '</div>' +
 
-        '<!-- Статус (молния) и крестик удаления -->' +
+        '<!-- Статус и крестик удаления -->' +
         '<div class="card-actions">' +
-          '<span class="action-status-icon" title="Новый запрос">' +
-            '<svg viewBox="0 0 24 24" fill="currentColor">' +
-              '<path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>' +
-            '</svg>' +
-          '</span>' +
+          statusIconHTML +
           '<button class="delete-card-btn" title="Удалить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
               '<line x1="18" y1="6" x2="6" y2="18"></line>' +
@@ -183,6 +208,7 @@ function renderCards() {
     );
   }).join("");
 }
+
 
 // Перемещение заявки во вкладку "Отправленные" при клике на конверт
 function sendRequest(event, id) {

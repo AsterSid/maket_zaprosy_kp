@@ -1521,3 +1521,22 @@ body {
   justify-content: center;
   cursor: default;
 }
+
+
+/* =========================================
+   КАРТОЧКА В СТАТУСЕ "ОТ ОМНТ" (АДМИНИСТРАТОР)
+========================================= */
+
+.rfq-card.card-status-omnt {
+  background-color: #fff6e5;
+  border: 1.5px solid #f5b041;
+}
+
+.rfq-card.card-status-omnt:hover {
+  background-color: #ffefd1;
+}
+
+.action-status-icon.status-omnt-arrow {
+  background-color: #f39c12;
+  color: #ffffff;
+}
