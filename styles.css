@@ -1529,7 +1529,7 @@ body {
 
 .rfq-card.card-status-omnt {
   background-color: #fff6e5;
-  border: 1.5px solid #f5b041;
+  border: none;
 }
 
 .rfq-card.card-status-omnt:hover {
