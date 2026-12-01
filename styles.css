@@ -1,0 +1,1523 @@
+:root {
+  --primary-red: #c8232c;
+  --text-main: #333333;
+  --text-muted: #7a7a7a;
+  --bg-page: #ffffff;
+  --bg-card: #f3f3f3;
+  --border-color: #e0e0e0;
+  --status-green: #28a745;
+  --status-orange: #e67e22;
+  --status-dark: #4a4a4a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+.app-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--primary-red);
+  line-height: 0.95;
+  letter-spacing: 1px; /* можно слегка увеличить до 1.5px, чтобы ширина совпала с надписью снизу */
+}
+
+
+.logo-subtext {
+  font-size: 11px;
+  color: #555;
+  margin-top: 3px;
+}
+
+.system-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #444;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.notification-btn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #b0b0b0;
+  display: flex;
+  align-items: center;
+}
+
+.bookmark-filled {
+  fill: #b0b0b0;
+  width: 24px;
+  height: 24px;
+}
+
+.notification-btn .badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--primary-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  background-color: var(--primary-red);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+/* Хлебные крошки */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 24px;
+  font-size: 13px;
+}
+
+.breadcrumb-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breadcrumb-arrow {
+  width: 14px;
+  height: 14px;
+  color: #999;
+}
+
+.breadcrumb-current {
+  color: #999;
+}
+
+/* Сетка */
+.main-layout {
+  display: flex;
+  gap: 32px;
+}
+
+/* Сайдбар */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.sidebar-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #d5d5d5;
+  background: #fff;
+  color: #b5b5b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sidebar-btn:hover {
+  border-color: #999;
+  color: #666;
+}
+
+.sidebar-btn.active {
+  border-color: #555;
+  color: #444;
+}
+
+/* Контент */
+.content {
+  flex: 1;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 400;
+  color: #444;
+}
+
+.role-switches {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: #999;
+}
+
+.role-badge {
+  cursor: pointer;
+}
+
+.role-badge.active {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  font-size: 14px;
+  color: var(--text-main);
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-btn.active {
+  color: var(--primary-red);
+  font-weight: 500;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--primary-red);
+}
+
+/* Фильтры статусов */
+.status-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  padding: 5px 14px 5px 6px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.status-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-icon svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.5;
+}
+
+/* Новые */
+.chip-new {
+  background-color: rgba(74, 74, 74, 0.08);
+  color: #4a4a4a;
+}
+.chip-new .status-icon {
+  background-color: #4a4a4a;
+}
+.chip-new:hover {
+  background-color: rgba(74, 74, 74, 0.14);
+}
+.chip-new.active {
+  background-color: rgba(74, 74, 74, 0.16);
+  border-color: #4a4a4a;
+  font-weight: 600;
+}
+
+/* От ОМНТ */
+.chip-omnt {
+  background-color: rgba(243, 156, 18, 0.1);
+  color: #f39c12;
+}
+.chip-omnt .status-icon {
+  background-color: #f39c12;
+}
+.chip-omnt:hover {
+  background-color: rgba(243, 156, 18, 0.16);
+}
+.chip-omnt.active {
+  background-color: rgba(243, 156, 18, 0.18);
+  border-color: #f39c12;
+  font-weight: 600;
+}
+
+/* Выполненные */
+.chip-done {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: #27ae60;
+}
+.chip-done .status-icon {
+  background-color: #27ae60;
+}
+.chip-done:hover {
+  background-color: rgba(39, 174, 96, 0.16);
+}
+.chip-done.active {
+  background-color: rgba(39, 174, 96, 0.18);
+  border-color: #27ae60;
+  font-weight: 600;
+}
+
+/* Отклонённые */
+.chip-declined {
+  background-color: rgba(200, 35, 44, 0.08);
+  color: #c8232c;
+}
+.chip-declined .status-icon {
+  background-color: #c8232c;
+}
+.chip-declined:hover {
+  background-color: rgba(200, 35, 44, 0.14);
+}
+.chip-declined.active {
+  background-color: rgba(200, 35, 44, 0.16);
+  border-color: #c8232c;
+  font-weight: 600;
+}
+
+
+/* Панель инструментов */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.page-arrow:hover {
+  color: var(--text-main);
+}
+
+.page-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.page-num:hover:not(.active) {
+  background-color: #f0f0f0;
+}
+
+.page-num.active {
+  background-color: var(--primary-red);
+  color: #fff;
+  font-weight: 600;
+}
+
+.page-dots {
+  color: #999;
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+.controls {
+  display: flex;
+  gap: 20px;
+}
+
+.select-wrapper select {
+  height: 36px;
+  width: 240px;
+  border: none;
+  border-bottom: 1px solid #d5d5d5;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-wrapper input {
+  height: 36px;
+  width: 230px;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  padding: 0 32px 0 12px;
+  font-size: 13px;
+  color: var(--text-main);
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--primary-red);
+}
+
+/* Список карточек */
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rfq-card {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: grid;
+  grid-template-columns: 50px 2.6fr 1.3fr 85px 1.2fr 80px;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.rfq-card:hover {
+  background-color: #ebebeb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card-mail-icon {
+  color: #3b9c9c;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.card-mail-icon .chevrons {
+  width: 20px;
+  height: 20px;
+  margin-right: -3px;
+}
+
+.card-mail-icon .mail {
+  width: 25px;
+  height: 25px;
+}
+
+.card-project-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.card-subinfo {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.card-project-codes {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  row-gap: 4px;
+  column-gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.code-label {
+  color: var(--text-muted);
+}
+
+.code-value {
+  color: var(--text-main);
+}
+
+.card-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8c969e;
+}
+
+.card-badges-row svg {
+  width: 26px;
+  height: 26px;
+}
+
+.card-meta {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  row-gap: 3px;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.meta-label {
+  color: var(--text-muted);
+}
+
+.meta-value {
+  color: var(--text-main);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.action-status-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--status-dark);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-status-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.delete-card-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.delete-card-btn:hover {
+  color: var(--primary-red);
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 70px; /* Можно подправить высоту под пропорции вашей картинки */
+  width: auto;
+  display: block;
+}
+.card-mail-icon {
+  color: #3b9c9c;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.card-mail-icon:hover {
+  background-color: rgba(59, 156, 156, 0.12);
+  transform: scale(1.08);
+}
+
+/* Оформление конверта во вкладке "Отправленные" (как на скриншоте) */
+.card-mail-icon.is-sent .chevrons {
+  color: var(--primary-red);
+}
+
+.card-mail-icon.is-sent .mail {
+  color: #8c969e;
+}
+
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  font-size: 14px;
+  color: var(--text-main);
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-red);
+  background-color: rgba(200, 35, 44, 0.1);
+  padding: 2px 7px;
+  border-radius: 10px;
+  line-height: 1.2;
+}
+
+
+/* =========================================
+   ЭКРАН ДЕТАЛИЗАЦИИ ЗАПРОСА
+========================================= */
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.detail-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doc-action-btn {
+  background: none;
+  border: none;
+  color: #8c969e;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.15s;
+}
+
+.doc-action-btn:hover {
+  color: var(--primary-red);
+}
+
+.detail-toolbar {
+  margin-bottom: 24px;
+}
+
+.detail-controls {
+  align-items: center;
+}
+
+.nds-selector {
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+}
+
+.nds-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.nds-selector select {
+  border: none;
+  border-bottom: 1px solid #d5d5d5;
+  padding: 2px 16px 4px 0;
+  font-size: 13px;
+  color: var(--text-main);
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+  color: #8c969e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.view-btn:hover {
+  border-color: #bbb;
+  color: #555;
+}
+
+.view-btn.active {
+  background-color: var(--primary-red);
+  border-color: var(--primary-red);
+  color: #ffffff;
+}
+
+/* Список позиций */
+.positions-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.positions-list.grid-mode {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.position-row {
+  display: grid;
+  grid-template-columns: 3.2fr 1.6fr 1fr 1fr 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  transition: background-color 0.15s;
+}
+
+.position-row:hover {
+  background-color: #fafafa;
+}
+
+.positions-list.grid-mode .position-row {
+  grid-template-columns: 1fr;
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  border: none;
+  padding: 20px;
+  gap: 12px;
+}
+
+.pos-mark-row {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pos-mark-label {
+  color: var(--text-muted);
+}
+
+.pos-mark-value {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.pos-description {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+
+.pos-manufacturer {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+.pos-man-label {
+  color: var(--text-muted);
+}
+
+.pos-man-value {
+  color: var(--text-main);
+}
+
+.pos-qty-grid {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  row-gap: 4px;
+  font-size: 12.5px;
+}
+
+.pos-qty-label {
+  color: var(--text-muted);
+}
+
+.pos-qty-value {
+  color: var(--text-main);
+}
+
+.pos-code {
+  font-size: 12.5px;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.pos-bookmark-btn {
+  background: none;
+  border: none;
+  color: #8c969e;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.pos-bookmark-btn:hover {
+  color: var(--primary-red);
+  transform: scale(1.1);
+}
+
+.pos-bookmark-btn.saved {
+  color: var(--primary-red);
+}
+
+.pos-bookmark-btn.saved svg {
+  fill: var(--primary-red);
+}
+
+
+
+.card-mail-icon {
+  color: #3b9c9c;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 6px;
+}
+
+.card-mail-icon.is-sent .chevrons {
+  color: var(--primary-red);
+}
+
+.card-mail-icon.is-sent .mail {
+  color: #8c969e;
+}
+
+.send-badge-btn {
+  background: none;
+  border: none;
+  color: #8c969e;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.send-badge-btn:hover {
+  color: var(--primary-red);
+  background-color: rgba(200, 35, 44, 0.08);
+  transform: scale(1.1);
+}
+
+.send-badge-btn.is-sent {
+  cursor: default;
+}
+
+.send-badge-btn.is-sent:hover {
+  color: #8c969e;
+  background-color: transparent;
+  transform: none;
+}
+
+
+/* Сетка из 3 иконок в карточке ОМНТ после перевода в статус "В работе" */
+.omnt-work-badges {
+  display: grid;
+  grid-template-columns: repeat(2, 22px);
+  gap: 6px 10px;
+  color: #8c969e;
+  align-items: center;
+}
+
+.omnt-work-badges svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* Вытягиваем иконку ладони по высоте на ~12% */
+.hand-icon-tall {
+  transform: scaleY(1.12);
+  transform-origin: center;
+}
+
+/* Второе состояние руки справа: только оранжевый контур без кружка */
+.omnt-hand-status {
+  color: #f39c12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: default;
+}
+
+
+/* Детализация ОМНТ: скрепка вложения и кнопки в строке */
+.omnt-detail-header {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.attachment-clip-btn {
+  background: none;
+  border: none;
+  color: var(--primary-red);
+  cursor: pointer;
+  margin-top: 14px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.attachment-clip-btn:hover {
+  transform: scale(1.12);
+}
+
+.omnt-position-row {
+  grid-template-columns: 4fr 1.1fr 1.2fr 64px;
+}
+
+
+.omnt-pos-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pos-action-icon {
+  background: none;
+  border: none;
+  color: #8c969e;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.15s ease;
+}
+
+.pos-action-icon:hover {
+  color: var(--text-main);
+}
+
+.pos-action-icon.delete-pos:hover {
+  color: var(--primary-red);
+}
+
+
+.attachment-upload-block {
+
+  margin-top: 14px;
+}
+
+.attachment-clip-btn {
+  background: none;
+  border: none;
+  color: var(--primary-red);
+  cursor: pointer;
+  padding: 4px 8px 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.attachment-clip-btn:hover {
+  opacity: 0.8;
+}
+
+.attachment-clip-text {
+  color: var(--text-main);
+  border-bottom: 1px dashed #b0b0b0;
+  padding-bottom: 1px;
+}
+
+.attachment-clip-btn:hover .attachment-clip-text {
+  color: var(--primary-red);
+  border-bottom-color: var(--primary-red);
+}
+
+
+.pos-code-link {
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px dashed #b0b0b0;
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pos-code-link:hover {
+  color: var(--primary-red);
+  border-bottom-color: var(--primary-red);
+}
+
+/* Пропорции колонок карточки в ветке ОМНТ (уже блок кодов, шире зона иконок) */
+.omnt-rfq-card {
+  grid-template-columns: 50px 2.5fr 1.15fr 135px 1.2fr 80px;
+}
+
+.omnt-middle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.omnt-download-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.omnt-doc-download-btn {
+  background: none;
+  border: none;
+  color: #8c969e;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.omnt-doc-download-btn:hover {
+  color: var(--primary-red);
+  background-color: rgba(200, 35, 44, 0.08);
+  transform: scale(1.08);
+}
+
+
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО ПРЕДПРОСМОТРА ДОКУМЕНТОВ
+========================================= */
+
+.doc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.doc-modal-window {
+  background-color: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 880px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.doc-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.doc-modal-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-modal-badge {
+  background-color: #217346;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.doc-modal-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.doc-modal-close {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.doc-modal-close:hover {
+  color: var(--primary-red);
+}
+
+.doc-modal-subtitle {
+  padding: 10px 24px;
+  background-color: #f8f8f8;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid #ececec;
+}
+
+.doc-modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.preview-table th {
+  text-align: left;
+  background-color: #f3f3f3;
+  color: #555;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid #dcdcdc;
+}
+
+.preview-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ececec;
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.preview-table tr:hover td {
+  background-color: #fafafa;
+}
+
+.doc-modal-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #e6e6e6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.doc-modal-btn-secondary {
+  background-color: var(--primary-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.doc-modal-btn-secondary:hover {
+  opacity: 0.9;
+}
+
+
+.doc-modal-btn-download {
+  background-color: #217346;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.doc-modal-btn-download:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   ВКЛАДКИ ДЕТАЛИЗАЦИИ И ПОСТАВЩИКИ (ОМНТ)
+========================================= */
+
+.detail-tabs {
+  margin-bottom: 20px;
+}
+
+.upload-excel-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: rgba(200, 35, 44, 0.08);
+  color: var(--primary-red);
+  border: 1px solid rgba(200, 35, 44, 0.25);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.upload-excel-trigger-btn:hover {
+  background-color: var(--primary-red);
+  color: #ffffff;
+}
+
+/* Строка поставщика (5 столбцов как в Excel + крестик удаления) */
+.supplier-row {
+  grid-template-columns: 1.5fr 1fr 0.9fr 2fr 2fr 40px;
+  align-items: start;
+  gap: 16px;
+}
+
+.supplier-cell-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.supplier-cell-text {
+  font-size: 12.5px;
+  color: var(--text-main);
+  line-height: 1.4;
+  white-space: pre-line; /* Сохраняет переносы строк внутри адреса и контактов */
+}
+
+.supplier-cell-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО ИМПОРТА ИЗ EXCEL
+========================================= */
+
+.excel-import-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.excel-paste-textarea {
+  width: 100%;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12.5px;
+  color: var(--text-main);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.excel-paste-textarea:focus {
+  border-color: var(--primary-red);
+}
+
+.excel-import-error {
+  margin-top: 10px;
+  color: var(--primary-red);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+
+/* =========================================
+   УПРОЩЁННАЯ КАРТОЧКА В НОВОЙ ВКЛАДКЕ ОМНТ
+========================================= */
+
+.rfq-card.omnt-custom-card {
+  grid-template-columns: 50px 2.8fr 1.2fr 1.3fr;
+}
+
+.custom-count-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(25, 118, 210, 0.12);
+  color: #1565c0;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ВСПЛЫВАЮЩИЙ ЧАТ (JIVOSITE-STYLE)
+========================================= */
+
+.jivo-chat-widget {
+  position: fixed;
+  right: 28px;
+  bottom: 0;
+  width: 370px;
+  max-width: calc(100vw - 32px);
+  height: 460px;
+  background-color: #ffffff;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  z-index: 950;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  border-bottom: none;
+}
+
+.jivo-chat-header {
+  background-color: #f3f3f3;
+  color: var(--primary-black);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jivo-chat-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-black);
+  margin-bottom: 2px;
+}
+
+.jivo-chat-subtitle {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.jivo-chat-close {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.jivo-chat-close:hover {
+  color: var(--primary-red);
+}
+
+
+.jivo-chat-messages {
+  flex: 1;
+  padding: 16px;
+  background-color: #fffcfc;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  max-width: 84%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.42;
+  position: relative;
+}
+
+.chat-msg-incoming {
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid #e4e7ec;
+  border-bottom-left-radius: 2px;
+}
+
+.chat-msg-outgoing {
+  align-self: flex-end;
+  background-color: #e3f2fd;
+  color: #0d3c61;
+  border: 1px solid #bbdefb;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-msg-author {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1565c0;
+  margin-bottom: 4px;
+}
+
+.chat-msg-outgoing .chat-msg-author {
+  color: #0d47a1;
+}
+
+.chat-msg-time {
+  font-size: 10.5px;
+  color: #8c969e;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.jivo-chat-footer {
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border-top: 1px solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jivo-chat-input {
+  flex: 1;
+  border: 1px solid #dcdcdc;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  background-color: #f9f9f9;
+  color: #888;
+  outline: none;
+}
+
+.jivo-chat-send {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: ##f9f9f9;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
