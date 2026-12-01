@@ -40,8 +40,35 @@ const initialRequests = [
     timestamp: 1794914110,
     status: "omnt",
     tab: "sent"
+  },
+    {
+    id: "341",
+    title: "Установка автоматической переездной сигнализации с автоматическими шлагбаумами на необслуживаемом дежурным работником железнодорожном переезде 1511 км Каргала - Оренбург",
+    section: "Энергетика",
+    initiator: "ГТСС",
+    projectNumber: "02.0600",
+    objectCode: "001.2025.10038602",
+    positions: 2,
+    date: "18/11/2026 - 15:03:21",
+    timestamp: 1795010601,
+    status: "new",
+    tab: "custom",
+    circleCount: 2
+  },
+  {
+    id: "342",
+    title: "Удлинение путей на железнодорожной станции Дипкун",
+    section: "Энергетика",
+    initiator: "ГТСС",
+    projectNumber: "12.1000",
+    objectCode: "001.2025.10040536",
+    positions: 2,
+    date: "18/11/2026 - 15:03:21",
+    timestamp: 1795010601,
+    status: "new",
+    tab: "custom",
+    circleCount: 4
   }
-
 ];
 
 // Позиции оборудования для экрана детализации (ОМНТ)
@@ -369,7 +396,7 @@ function renderCards() {
                 '<polyline points="20 6 9 17 4 12"></polyline>' +
               '</svg>' +
             '</span>' +
-            '<button class="delete-card-btn" title="Удалить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
+            '<button class="delete-card-btn" title="Отклонить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
               '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
                 '<line x1="18" y1="6" x2="6" y2="18"></line>' +
                 '<line x1="6" y1="6" x2="18" y2="18"></line>' +
@@ -503,7 +530,7 @@ function renderCards() {
 
         '<div class="card-actions">' +
           statusBadgeHTML +
-          '<button class="delete-card-btn" title="Удалить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
+          '<button class="delete-card-btn" title="Отклонить" onclick="deleteRequest(event, \'' + item.id + '\')">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
               '<line x1="18" y1="6" x2="6" y2="18"></line>' +
               '<line x1="6" y1="6" x2="18" y2="18"></line>' +
@@ -568,8 +595,18 @@ function openDetails(id) {
     '</svg>' +
     '<span class="breadcrumb-current">Запрос № ' + id + '</span>';
 
-
   currentDetailTab = "requested";
+
+  const req = requests.find(function(r) { return r.id === id; });
+  currentDetailRequestTab = req ? req.tab : "received";
+
+  const attachBlock = document.querySelector(".attachment-upload-block");
+  const specBtn = document.getElementById("btnSpecDoc");
+  const isSentTab = currentDetailRequestTab === "sent";
+
+  if (attachBlock) attachBlock.style.display = isSentTab ? "none" : "block";
+  if (specBtn) specBtn.style.display = isSentTab ? "none" : "inline-flex";
+
   updateDetailTabUI();
 
   renderPositions();
@@ -614,10 +651,16 @@ function updateDetailTabUI() {
 
   const btnEq = document.getElementById("btnImportEquipment");
   const btnSup = document.getElementById("btnImportSuppliers");
-  // Кнопка "Загрузить оборудование" видна только на вкладке "Предлагаемое оборудование"
-  if (btnEq) btnEq.style.display = currentDetailTab === "offered" ? "inline-flex" : "none";
-  if (btnSup) btnSup.style.display = currentDetailTab === "suppliers" ? "inline-flex" : "none";
+  const isSentTab = currentDetailRequestTab === "sent";
+
+  if (btnEq) {
+    btnEq.style.display = (!isSentTab && currentDetailTab === "offered") ? "inline-flex" : "none";
+  }
+  if (btnSup) {
+    btnSup.style.display = (!isSentTab && currentDetailTab === "suppliers") ? "inline-flex" : "none";
+  }
 }
+
 
 // Пересчёт счётчиков на всех 3 вкладках
 function updateDetailTabCounters() {
@@ -1251,7 +1294,7 @@ const customChatMessagesData = {
       type: "outgoing"
     }
   ],
-  "340": [
+  "342": [
     {
       author: "Иванов А.А. (Администратор БД)",
       text: "Коллеги, добрый день. По станции Сортировочная-Московская срочно требуется актуализация КП по шкафам МПЦ-ЭЛ.",
