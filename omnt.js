@@ -430,25 +430,7 @@ function renderCards() {
     // Средняя зона: до клика — активная ладонь, после клика — сетка из 3 иконок
     // Две иконки скачивания: Перечень оборудования и Список рассылки
     // Две иконки предпросмотра документов: Перечень оборудования и Список рассылки
-    const downloadIconsHTML =
-      '<div class="omnt-download-group">' +
-        '<button type="button" class="omnt-doc-download-btn" onclick="openDocPreview(event, \'' + item.id + '\', \'equipment\')" title="Заявка">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
-            '<polyline points="14 2 14 8 20 8"></polyline>' +
-            '<path d="M12 18v-6"></path>' +
-            '<path d="m9 15 3 3 3-3"></path>' +
-          '</svg>' +
-        '</button>' +
-        '<button type="button" class="omnt-doc-download-btn" onclick="openDocPreview(event, \'' + item.id + '\', \'mailing\')" title="Запрос">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
-            '<polyline points="14 2 14 8 20 8"></polyline>' +
-            '<line x1="8" y1="13" x2="16" y2="13"></line>' +
-            '<line x1="8" y1="17" x2="13" y2="17"></line>' +
-          '</svg>' +
-        '</button>' +
-      '</div>';
+    const downloadIconsHTML = "";
 
 
 
