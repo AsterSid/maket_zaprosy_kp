@@ -798,7 +798,11 @@ function renderPositions() {
           '<span class="pos-qty-label">Ед.изм.</span>' +
           '<span class="pos-qty-value">' + pos.unit + '</span>' +
         '</div>' +
-        '<div class="pos-code">' + codeHTML + '</div>' +
+              '<div class="pos-code">' +
+          (pos.specCode && pos.specCode !== "-"
+            ? '<a href="' + pos.specCode + '.pdf" download="' + pos.specCode + '.pdf" class="pos-code-link" title="Скачать файл: ' + pos.specCode + '.pdf">' + pos.specCode + '</a>'
+            : pos.specCode) +
+        '</div>' +
         '<div class="omnt-pos-actions">' +
           '<button type="button" class="pos-action-icon" title="Подобрать аналог / ветвление">' +
             '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
