@@ -11,7 +11,8 @@ const initialRequests = [
     date: "18/11/2026 - 15:03:21",
     timestamp: 1795010601,
     status: "omnt",
-    tab: "sent"
+    tab: "sent",
+    files: ["Запрос на ТКП №341.docx", "Заявка на №341.xlsx"]
   },
   {
     id: "342",
@@ -24,7 +25,8 @@ const initialRequests = [
     date: "18/11/2026 - 15:03:21",
     timestamp: 1795010601,
     status: "omnt",
-    tab: "sent"
+    tab: "sent",
+    files: ["Запрос на ТКП №342.docx", "Заявка на №342.xlsx"]
   },
   {
     id: "343",
@@ -37,7 +39,8 @@ const initialRequests = [
     date: "17/11/2026 - 12:15:10",
     timestamp: 1794914110,
     status: "omnt",
-    tab: "received"
+    tab: "received",
+    files: ["Запрос на ТКП №343.docx", "Заявка на №343.xlsx"]
   },
   {
     id: "344",
@@ -50,8 +53,38 @@ const initialRequests = [
     date: "15/11/2026 - 10:42:05",
     timestamp: 1794728525,
     status: "done",
-    tab: "received"
+    tab: "received",
+    files: ["Запрос на ТКП №344.docx", "Заявка на №344.xlsx"]
+  },
+    {
+    id: "341",
+    title: "Установка автоматической переездной сигнализации с автоматическими шлагбаумами на необслуживаемом дежурным работником железнодорожном переезде 1511 км Каргала - Оренбург",
+    section: "Энергетика",
+    initiator: "ГТСС",
+    projectNumber: "02.0600",
+    objectCode: "001.2025.10038602",
+    positions: 2,
+    date: "18/11/2026 - 15:03:21",
+    timestamp: 1795010601,
+    status: "new",
+    tab: "custom",
+    circleCount: 2
+  },
+  {
+    id: "340",
+    title: "Реконструкция устройств микропроцессорной централизации стрелок и сигналов (МПЦ-ЭЛ) на станции Сортировочная-Московская Октябрьской железной дороги",
+    section: "СЦБ и автоматика",
+    initiator: "Ленгипротранс",
+    projectNumber: "04.1128",
+    objectCode: "001.2025.10041915",
+    positions: 5,
+    date: "17/11/2026 - 12:15:10",
+    timestamp: 1794914110,
+    status: "new",
+    tab: "custom",
+    circleCount: 4
   }
+
 ];
 
 
@@ -104,13 +137,56 @@ function renderCards() {
   }
 
   cardsListEl.innerHTML = filtered.map(function(item) {
+        // Упрощённая карточка для вкладки "Сообщения" (кружок с числом слева, без ссылок и иконок)
+    if (item.tab === "custom") {
+      return (
+        '<div class="rfq-card omnt-custom-card" onclick="openJivoChat(\'' + item.id + '\')">' +
+          '<div class="custom-count-circle">' + (item.circleCount || 0) + '</div>' +
+
+          '<div class="card-info">' +
+            '<div class="card-project-title">' + item.title + '</div>' +
+            '<div class="card-subinfo">' +
+              '<div>Раздел проекта: ' + item.section + '</div>' +
+              '<div>Предприятие инициатор: ' + item.initiator + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card-project-codes">' +
+            '<span class="code-label">Шифр объекта</span>' +
+            '<span class="code-value">' + item.projectNumber + '</span>' +
+            '<span class="code-label">Код в СПиУИ</span>' +
+            '<span class="code-value">' + item.objectCode + '</span>' +
+          '</div>' +
+
+          '<div class="card-meta">' +
+            '<span class="meta-label">Позиций</span>' +
+            '<span class="meta-value">' + item.positions + '</span>' +
+            '<span class="meta-label">Номер</span>' +
+            '<span class="meta-value">' + item.id + '</span>' +
+            '<span class="meta-label">Дата</span>' +
+            '<span class="meta-value">' + item.date + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
     const sentClass = item.tab === "sent" ? "is-sent" : "";
     const mailTitle = item.tab === "sent" ? "Отправлено" : "Отправить запрос";
     const isOmnt = item.status === "omnt";
 
     const cardClass = isOmnt ? "rfq-card card-status-omnt" : "rfq-card";
 
-    // Средняя зона: для "От ОМНТ" убираем конверт, оставляем только документ с часами
+    // Текстовые ссылки на файлы под "Код в СПиУИ"
+    const filesArray = item.files || ["111.xlsx", "222.docx"];
+    const filesListHTML =
+      '<div class="card-files-under-code" onclick="event.stopPropagation()">' +
+        filesArray.map(function(fileName) {
+          return '<a href="#" onclick="openFilePreview(event, \'' + item.id + '\', \'' + fileName + '\')" class="card-file-link" title="Открыть предпросмотр: ' + fileName + '">' + fileName + '</a>';
+        }).join("") +
+      '</div>';
+
+
+    // Средняя зона с иконками (для "От ОМНТ" только документ с часами, для остальных — конверт + документ)
     const middleBadgesHTML = isOmnt
       ? '<div class="card-badges-row">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
@@ -136,6 +212,8 @@ function renderCards() {
             '<polyline points="12 12.5 12 14 13 14.5"></polyline>' +
           '</svg>' +
         '</div>';
+
+
 
     // Правая зона статуса: жёлто-оранжевая стрелка для "От ОМНТ" или тёмная молния для "Новые"
     const statusIconHTML = isOmnt
@@ -180,7 +258,9 @@ function renderCards() {
           '<span class="code-value">' + item.projectNumber + '</span>' +
           '<span class="code-label">Код в СПиУИ</span>' +
           '<span class="code-value">' + item.objectCode + '</span>' +
+          filesListHTML +
         '</div>' +
+
 
         middleBadgesHTML +
 
@@ -705,7 +785,7 @@ function renderPositions() {
   }
 
   positionsListEl.innerHTML = filtered.map(function(pos, idx) {
-    const bookmarkClass = pos.saved ? "bookmark-btn active" : "bookmark-btn";
+    const bookmarkClass = pos.saved ? "pos-bookmark-btn saved" : "pos-bookmark-btn";
     return (
       '<div class="position-row">' +
         '<div class="pos-main">' +
@@ -782,4 +862,254 @@ function updateAdminDetailTabUI() {
   document.querySelectorAll("[data-admin-tab]").forEach(function(btn) {
     btn.classList.toggle("active", btn.dataset.adminTab === currentAdminDetailTab);
   });
+}
+
+
+
+
+// =========================================
+// ПРЕДПРОСМОТР КОНКРЕТНЫХ ФАЙЛОВ ПО ИМЕНИ
+// =========================================
+
+const filePreviewsContent = {
+  "Запрос на ТКП №343.docx":
+    '<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #222;">Заявка на ТКП (Запрос № 343)</div>' +
+    '<table class="preview-table" style="border: 1px solid #d5d5d5;">' +
+      '<tbody>' +
+        '<tr><td style="width: 38%; background: #f9f9f9;">Шифр объекта</td><td>02.0656(1)</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Код в СПиУИ</td><td>001.2026.10000018</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Наименование объекта</td><td>Реконструкция устройств связи на станции Юша, 20 путь 2 этап</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Статус запроса</td><td><strong>Запрос № 343</strong></td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Заявка на №343.xlsx":
+    '<table class="preview-table">' +
+      '<thead>' +
+        '<tr>' +
+          '<th style="width: 40px;">№</th>' +
+          '<th style="width: 180px;">Марка</th>' +
+          '<th>Наименование оборудования</th>' +
+          '<th style="width: 200px;">Предприятие-изготовитель</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        '<tr><td>1</td><td><strong>СТП-10/27,5/0,23 УХЛ1</strong></td><td>Подстанция столбовая трансформаторная</td><td>Энерго-Импульс+, Хабаровск</td></tr>' +
+        '<tr><td>2</td><td><strong>РГ-1б-35II/1000-20 УХЛ1</strong></td><td>Разъединитель серии РГ, 35 кВ, 1000А</td><td>ЗЭТО, Великие Луки</td></tr>' +
+        '<tr><td>3</td><td><strong>ПРГ-00-5 УХЛ1</strong></td><td>Электропривод стрелочный</td><td>ЗЭТО, Великие Луки</td></tr>' +
+        '<tr><td>4</td><td><strong>OptiDin BM63-1В50 УХЛ3</strong></td><td>Модульный автоматический 1 полюсный выключатель</td><td>КЭАЗ, г. Курск</td></tr>' +
+        '<tr><td>5</td><td><strong>OptiDin BM63-3С40-УХЛ3</strong></td><td>Модульный автоматический 3 полюсный выключатель</td><td>КЭАЗ, г. Курск</td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Запрос на ТКП №344.docx":
+    '<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #222;">Заявка на ТКП (Запрос № 343)</div>' +
+    '<table class="preview-table" style="border: 1px solid #d5d5d5;">' +
+      '<tbody>' +
+        '<tr><td style="width: 38%; background: #f9f9f9;">Шифр объекта</td><td>1903/Х-СЦБ4.04(1)</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Код в СПиУИ</td><td>001.2022.10002778</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Наименование объекта</td><td>Второй главный путь на перегоне Мукунга - Солони Дальневосточной железной дороги</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Статус запроса</td><td><strong>-</strong></td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Заявка на №344.xlsx":
+    '<table class="preview-table">' +
+      '<thead>' +
+        '<tr>' +
+          '<th style="width: 40px;">№</th>' +
+          '<th style="width: 180px;">Марка</th>' +
+          '<th>Наименование оборудования</th>' +
+          '<th style="width: 200px;">Предприятие-изготовитель</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        '<tr><td>1</td><td><strong>ABB S2C-H11L</strong></td><td>Вспомогательный контактный комплект 1НЗ+1НО S2C-H11L (Контакт дополнительный для S200 (1НО+1НЗ, монтаж слева) 2CDS200936R0001</td><td>ABB (АББ), Швеция/Швейцария</td></tr>' +
+        '<tr><td>2</td><td><strong>ABB S201-C3</strong></td><td>Выключатель модульный автоматический серии S200 с характеристикой срабатывания C, ном. ток 3 А 2CDS251001R0034</td><td>ABB (АББ), Швеция/Швейцария</td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Запрос на ТКП №341.docx":
+    '<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #222;">Заявка на ТКП (Запрос № 341)</div>' +
+    '<table class="preview-table" style="border: 1px solid #d5d5d5;">' +
+      '<tbody>' +
+        '<tr><td style="width: 38%; background: #f9f9f9;">Шифр объекта</td><td>02.0600</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Код в СПиУИ</td><td>001.2025.10038602</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Наименование объекта</td><td>Установка автоматической переездной сигнализации с автоматическими шлагбаумами на необслуживаемом дежурным работником железнодорожном переезде 1511 км Каргала – Оренбург</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Статус запроса</td><td><strong>Первичный запрос № 341</strong></td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Заявка на №341.xlsx":
+    '<table class="preview-table">' +
+      '<thead>' +
+        '<tr>' +
+          '<th style="width: 40px;">№</th>' +
+          '<th style="width: 140px;">Марка</th>' +
+          '<th>Наименование оборудования</th>' +
+          '<th style="width: 210px;">Предприятие-изготовитель</th>' +
+          '<th style="width: 160px;">Примечание/ОЛ</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        '<tr><td>1</td><td><strong>ЩУР-1</strong></td><td>Щит силовой</td><td>АБИЭЛТ, г. Москва</td><td>02.0600-ЭС1.ОЛ3</td></tr>' +
+        '<tr><td>2</td><td><strong>КТПОЛ</strong></td><td>Комплектная трансформаторная подстанция</td><td>ООО НПП "ЭЛЕКТРОМАШ"</td><td>02.0600-ЭС1.ОЛ2</td></tr>' +
+        '<tr><td>3</td><td><strong>КТПОЛ</strong></td><td>Комплектная трансформаторная подстанция</td><td>ООО НПП "ЭЛЕКТРОМАШ"</td><td>02.0600-ЭС1.ОЛ1</td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Запрос на ТКП №342.docx":
+    '<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #222;">Заявка на ТКП (Запрос № 342)</div>' +
+    '<table class="preview-table" style="border: 1px solid #d5d5d5;">' +
+      '<tbody>' +
+        '<tr><td style="width: 38%; background: #f9f9f9;">Шифр объекта</td><td>12.1000</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Код в СПиУИ</td><td>001.2025.10040536</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Наименование объекта</td><td>Удлинение путей на железнодорожной станции Дипкун</td></tr>' +
+        '<tr><td style="background: #f9f9f9;">Статус запроса</td><td><strong>Первичный запрос № 342</strong></td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+  "Заявка на №342.xlsx":
+    '<table class="preview-table">' +
+      '<thead>' +
+        '<tr>' +
+          '<th style="width: 40px;">№</th>' +
+          '<th style="width: 170px;">Марка</th>' +
+          '<th>Наименование оборудования</th>' +
+          '<th style="width: 190px;">Предприятие-изготовитель</th>' +
+          '<th style="width: 210px;">Примечание/ОЛ</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        '<tr><td>1</td><td><strong>ЯВ-РУСМ8104-А170А</strong></td><td>Устройство комплектное низковольтное</td><td>Электроаппарат, Чебоксары</td><td>00-005321 ТУ 3434-001-99475783-2012 ЯВ-РУСМ8104-А170А УХЛ1, IP54</td></tr>' +
+        '<tr><td>2</td><td><strong>Abox Pro 060-6 мм 2</strong></td><td>Распределительная коробка (с клеммами)</td><td>Spelsberg, Германия</td><td></td></tr>' +
+      '</tbody>' +
+    '</table>',
+
+
+};
+
+function openFilePreview(event, requestId, fileName) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const req = requests.find(function(r) { return r.id === requestId; });
+  const modalEl = document.getElementById("docPreviewModal");
+  const titleEl = document.getElementById("docModalTitle");
+  const formatEl = document.getElementById("docModalFormat");
+  const subtitleEl = document.getElementById("docModalSubtitle");
+  const bodyEl = document.getElementById("docModalBody");
+  const downloadBtnEl = document.getElementById("docModalDownloadBtn");
+
+  if (!modalEl) return;
+
+  // Определяем расширение файла для бейджа (XLSX, DOCX, PDF)
+  const ext = (fileName.split(".").pop() || "FILE").toUpperCase();
+  formatEl.textContent = ext;
+  formatEl.style.backgroundColor = ext === "DOCX" ? "#2b579a" : (ext === "PDF" ? "#c8232c" : "#217346");
+
+  titleEl.textContent = fileName;
+  if (req) {
+    subtitleEl.textContent = "Запрос № " + req.id + " | Шифр объекта: " + req.projectNumber + " | " + req.title;
+  }
+
+  // Привязываем кнопку "Скачать файл" к реальному файлу с диска
+  if (downloadBtnEl) {
+    downloadBtnEl.href = fileName;
+    downloadBtnEl.setAttribute("download", fileName);
+  }
+
+  // Подставляем захардкоженное превью для этого файла (или заглушку, если ещё не заполнено)
+  bodyEl.innerHTML = filePreviewsContent[fileName] ||
+    '<div style="padding: 24px; text-align: center; color: #666;">Предпросмотр для файла <strong>' + fileName + '</strong> готов к заполнению. Нажмите «Скачать файл», чтобы загрузить оригинал.</div>';
+
+  modalEl.style.display = "flex";
+}
+
+function closeDocModal() {
+  const modalEl = document.getElementById("docPreviewModal");
+  if (modalEl) modalEl.style.display = "none";
+}
+
+
+
+// =========================================
+// ВСПЛЫВАЮЩИЙ ЧАТ ДЛЯ ВКЛАДКИ "СООБЩЕНИЯ"
+// =========================================
+
+const customChatMessagesData = {
+  "341": [
+    {
+      author: "Иванов А.А. (Администратор БД)",
+      text: "Добрый день! Направили запрос № 341 по переезду 1511 км Каргала - Оренбург. Просьба проверить опросный лист ОЛ3 по щиту силовому.",
+      time: "15:05",
+      type: "outgoing"
+    },
+    {
+      author: "Юша Я.М. (ОМНТ)",
+      text: "Здравствуйте! Заявку приняли в работу, сегодня разошлём запрос производителям для получения актуальных ТКП.",
+      time: "15:18",
+      type: "incoming"
+    }
+  ],
+  "340": [
+    {
+      author: "Иванов А.А. (Администратор БД)",
+      text: "Коллеги, добрый день. По станции Сортировочная-Московская срочно требуется актуализация КП по шкафам МПЦ-ЭЛ.",
+      time: "12:20",
+      type: "outgoing"
+    },
+    {
+      author: "Юша Я.М. (ОМНТ)",
+      text: "Принято. Уточните, пожалуйста, в комплекте поставки учитывать ЗИП на 2 года эксплуатации?",
+      time: "12:34",
+      type: "incoming"
+    },
+    {
+      author: "Иванов А.А. (Администратор БД)",
+      text: "Да, согласно заданию на проектирование ЗИП обязательно включаем отдельной строкой в спецификацию.",
+      time: "12:41",
+      type: "outgoing"
+    },
+    {
+      author: "Юша Я.М. (ОМНТ)",
+      text: "Хорошо, зафиксировали. Ожидаем ответ от АО «ЭЛТЕЗА» до конца недели.",
+      time: "12:45",
+      type: "incoming"
+    }
+  ]
+};
+
+function openJivoChat(requestId) {
+  const req = requests.find(function(r) { return r.id === requestId && r.tab === "custom"; }) ||
+              requests.find(function(r) { return r.id === requestId; });
+
+  const widgetEl = document.getElementById("jivoChatWidget");
+  const titleEl = document.getElementById("jivoChatTitle");
+  const subtitleEl = document.getElementById("jivoChatSubtitle");
+  const messagesEl = document.getElementById("jivoChatMessages");
+
+  if (!widgetEl || !messagesEl) return;
+
+  if (titleEl) titleEl.textContent = "Чат по запросу № " + requestId;
+  if (subtitleEl && req) subtitleEl.textContent = "Шифр объекта: " + req.projectNumber + " • " + req.initiator;
+
+  const messages = customChatMessagesData[requestId] || [];
+  messagesEl.innerHTML = messages.map(function(msg) {
+    const alignClass = msg.type === "outgoing" ? "chat-msg-outgoing" : "chat-msg-incoming";
+    return (
+      '<div class="chat-msg ' + alignClass + '">' +
+        '<div class="chat-msg-author">' + msg.author + '</div>' +
+        '<div>' + msg.text + '</div>' +
+        '<div class="chat-msg-time">' + msg.time + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  widgetEl.style.display = "flex";
+}
+
+function closeJivoChat() {
+  const widgetEl = document.getElementById("jivoChatWidget");
+  if (widgetEl) widgetEl.style.display = "none";
 }
